@@ -17,9 +17,9 @@
         extend: {
           colors: {
             obsidian: '#000000',
-            surface: '#0D0D0F',
-            surfaceHover: '#151519',
-            borderSubtle: '#1E1E24',
+            surface: '#0D0D10',
+            surfaceElevated: '#141419',
+            borderSubtle: '#1E1E26',
             limeNeon: '#C4F500',
             limeSoft: 'rgba(196, 245, 0, 0.14)',
           },
@@ -44,311 +44,351 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Glow ambiente estilo Pierre */
+    /* Glow ambiente sutil no topo */
     .ambient-glow {
       background:
-        radial-gradient(60% 45% at 15% 0%, rgba(124, 58, 237, 0.28) 0%, transparent 70%),
-        radial-gradient(50% 40% at 85% 5%, rgba(234, 88, 12, 0.24) 0%, transparent 70%),
-        radial-gradient(45% 35% at 50% 10%, rgba(225, 29, 72, 0.16) 0%, transparent 70%);
+        radial-gradient(50% 45% at 18% 0%, rgba(124, 58, 237, 0.22) 0%, transparent 70%),
+        radial-gradient(45% 40% at 82% 0%, rgba(234, 88, 12, 0.18) 0%, transparent 70%),
+        radial-gradient(40% 35% at 50% 8%, rgba(196, 245, 0, 0.08) 0%, transparent 70%);
     }
 
-    /* Animações spring */
     .spring {
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
     }
-    .spring:active {
-      transform: scale(0.975);
-    }
+    .spring:active { transform: scale(0.98); }
 
-    /* Mascote Moni animações */
+    /* Animações da Mascote Moni (Porquinho) */
     @keyframes floatSoft {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-4px); }
     }
-    .moni-float {
-      animation: floatSoft 3.6s ease-in-out infinite;
-    }
-    @keyframes blinkMoni {
+    .moni-float { animation: floatSoft 3.6s ease-in-out infinite; }
+
+    @keyframes blinkPig {
       0%, 92%, 100% { transform: scaleY(1); }
-      95% { transform: scaleY(0.12); }
+      95% { transform: scaleY(0.1); }
     }
-    .moni-blink {
+    .pig-eye {
       transform-origin: center;
-      animation: blinkMoni 4.5s infinite;
+      animation: blinkPig 4.2s infinite;
     }
     .moni-fab:hover .moni-character {
-      transform: rotate(-8deg) scale(1.08);
+      transform: rotate(-7deg) scale(1.08);
     }
     .moni-character {
       transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* Privacidade */
     .privacy-blur .sensitive {
       filter: blur(10px);
       user-select: none;
     }
 
-    /* Scrollbar discreta */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 999px; }
-
-    /* Transição suave das abas */
     .tab-panel {
-      animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: fadeUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 999px; }
   </style>
 </head>
-<body class="relative pb-28">
+<body class="relative">
 
-  <!-- Glow de fundo fixo no topo -->
-  <div class="ambient-glow pointer-events-none fixed inset-x-0 top-0 h-[440px] z-0"></div>
+  <!-- Glow de fundo -->
+  <div class="ambient-glow pointer-events-none fixed inset-x-0 top-0 h-[420px] z-0"></div>
 
-  <div class="relative z-10 max-w-[440px] mx-auto px-4 pt-5">
+  <!-- SVG Reusable do Porquinho Moni (olhos grandes) -->
+  <svg class="hidden">
+    <defs>
+      <symbol id="moni-pig" viewBox="0 0 64 64">
+        <!-- Orelhas -->
+        <path d="M16 20C12 13 15 8 22 12L25 16" fill="#0D0D10" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M48 20C52 13 49 8 42 12L39 16" fill="#0D0D10" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Rosto arredondado -->
+        <ellipse cx="32" cy="35" rx="22" ry="19" fill="#0D0D10" stroke="#FFFFFF" stroke-width="2.8"/>
+        <!-- Olhos BEM GRANDES -->
+        <g class="pig-eye">
+          <circle cx="22.5" cy="31" r="7.2" fill="#FFFFFF"/>
+          <circle cx="23.5" cy="31" r="4.2" fill="#09090B"/>
+          <circle cx="25" cy="29" r="1.7" fill="#C4F500"/>
+          <circle cx="41.5" cy="31" r="7.2" fill="#FFFFFF"/>
+          <circle cx="40.5" cy="31" r="4.2" fill="#09090B"/>
+          <circle cx="42" cy="29" r="1.7" fill="#C4F500"/>
+        </g>
+        <!-- Focinho -->
+        <rect x="24" y="39.5" width="16" height="10" rx="5" fill="#18181B" stroke="#C4F500" stroke-width="2"/>
+        <circle cx="29" cy="44.5" r="1.6" fill="#C4F500"/>
+        <circle cx="35" cy="44.5" r="1.6" fill="#C4F500"/>
+      </symbol>
+    </defs>
+  </svg>
 
-    <!-- Top bar -->
-    <header class="flex items-center justify-between mb-5">
-      <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-full bg-surface border border-white/10 flex items-center justify-center overflow-hidden">
-          <!-- Mini avatar da Moni -->
-          <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none">
-            <path d="M12 18L14 10L20 15H28L34 10L36 18C38 22 38 30 34 34C30 38 18 38 14 34C10 30 10 22 12 18Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
-            <path class="moni-blink" d="M17 24H22M26 24H31" stroke="#C4F500" stroke-width="2.8" stroke-linecap="round"/>
-            <path d="M22.5 29L24 31L25.5 29" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div>
-          <p class="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">Moni</p>
-          <p class="text-sm font-semibold leading-tight" id="currentMonthLabel">Dezembro</p>
-        </div>
-      </div>
+  <div class="relative z-10 max-w-[1280px] mx-auto flex min-h-[100dvh]">
 
-      <div class="flex items-center gap-2">
-        <!-- Pill de contas/categorias coloridas estilo Pierre -->
-        <button onclick="switchTab('analytics')" class="spring flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
-          <span class="flex -space-x-1.5">
-            <span class="w-4 h-4 rounded-full bg-violet-500 ring-2 ring-black"></span>
-            <span class="w-4 h-4 rounded-full bg-yellow-400 ring-2 ring-black"></span>
-            <span class="w-4 h-4 rounded-full bg-emerald-500 ring-2 ring-black"></span>
-          </span>
-        </button>
-
-        <button id="togglePrivacy" title="Ocultar valores" class="spring w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-300 hover:bg-white/10">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Pills de navegação superior estilo Pierre -->
-    <nav class="flex items-center gap-2 mb-6 overflow-x-auto no-scrollbar">
-      <button data-tab="overview" class="top-pill px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition bg-white text-black">
-        Visão geral
-      </button>
-      <button data-tab="analytics" class="top-pill px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10">
-        Gastos
-      </button>
-      <button data-tab="investments" class="top-pill relative px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10">
-        Investimentos
-        <span class="absolute -top-1.5 right-2 px-1.5 py-0.2 rounded-full bg-limeNeon text-black text-[9px] font-bold uppercase leading-tight">Novo</span>
-      </button>
-    </nav>
-
-    <!-- ==================== ABA 1: VISÃO GERAL ==================== -->
-    <main id="tab-overview" class="tab-panel space-y-4">
-      <div class="mb-5">
-        <h1 class="text-[28px] font-semibold tracking-tight leading-tight">Olá, bem-vindo</h1>
-        <p class="text-sm text-zinc-400 mt-0.5">Seu mês resumido pela Moni</p>
-      </div>
-
-      <!-- Bento Grid 2 colunas -->
-      <div class="grid grid-cols-2 gap-3">
-        <!-- Card Saldo -->
-        <button onclick="openAddModal('income')" class="spring text-left rounded-[26px] p-4 bg-surface border border-borderSubtle hover:border-white/20 flex flex-col justify-between min-h-[150px]">
-          <div class="flex items-center justify-between">
-            <span class="flex -space-x-2">
-              <span class="w-7 h-7 rounded-full bg-violet-500"></span>
-              <span class="w-7 h-7 rounded-full bg-amber-300"></span>
-              <span class="w-7 h-7 rounded-full bg-emerald-500"></span>
-            </span>
-            <span class="text-zinc-500 text-xs">⋮</span>
+    <!-- ==================== SIDEBAR DESKTOP (lg+) ==================== -->
+    <aside class="hidden md:flex md:flex-col md:w-64 lg:w-72 shrink-0 p-5 border-r border-borderSubtle/80 sticky top-0 h-[100dvh] justify-between">
+      <div class="space-y-8">
+        <!-- Logo -->
+        <div class="flex items-center gap-3 px-1">
+          <div class="w-11 h-11 rounded-2xl bg-surface border border-white/10 flex items-center justify-center">
+            <svg class="w-9 h-9"><use href="#moni-pig"/></svg>
           </div>
           <div>
-            <p class="text-xs text-zinc-400">Saldo em conta</p>
-            <p id="kpiBalance" class="sensitive text-lg font-semibold tracking-tight mt-0.5">R$ 0,00</p>
-            <p id="kpiTxCount" class="text-[11px] text-zinc-500 mt-0.5">0 lançamentos</p>
+            <p class="text-base font-semibold tracking-tight leading-none">Moni</p>
+            <p class="text-xs text-zinc-400 mt-1" id="desktopMonthLabel">Dezembro</p>
+          </div>
+        </div>
+
+        <!-- Menu Desktop -->
+        <nav class="space-y-1.5">
+          <button data-tab="overview" class="side-nav w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition bg-white text-black">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+            </svg>
+            Visão geral
+          </button>
+          <button data-tab="analytics" class="side-nav w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition text-zinc-400 hover:text-white hover:bg-white/5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/>
+            </svg>
+            Gastos
+          </button>
+          <button data-tab="investments" class="side-nav w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium transition text-zinc-400 hover:text-white hover:bg-white/5">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8"/>
+              </svg>
+              Investimentos
+            </span>
+            <span class="px-1.5 py-0.5 rounded-full bg-limeNeon text-black text-[9px] font-bold uppercase">Novo</span>
+          </button>
+        </nav>
+
+        <!-- Ação rápida -->
+        <button onclick="openAddModal('expense')" class="spring w-full py-3 rounded-2xl bg-limeNeon text-black font-semibold text-sm flex items-center justify-center gap-2 hover:brightness-95">
+          <span>+</span> Novo lançamento
+        </button>
+      </div>
+
+      <!-- Card da Moni na Sidebar -->
+      <div class="space-y-3">
+        <button onclick="openMoni()" class="spring w-full rounded-2xl p-3.5 bg-surface border border-borderSubtle hover:border-limeNeon/40 flex items-center gap-3 text-left">
+          <svg class="w-9 h-9 shrink-0 moni-float"><use href="#moni-pig"/></svg>
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-white">Pergunte à Moni</p>
+            <p class="text-[11px] text-zinc-400 truncate">Dicas do seu mês</p>
           </div>
         </button>
 
-        <!-- Card Gastos do Mês -->
-        <button onclick="switchTab('analytics')" class="spring text-left rounded-[26px] p-4 bg-surface border border-borderSubtle hover:border-white/20 flex flex-col justify-between min-h-[150px]">
-          <div class="flex items-center justify-end">
-            <span class="text-zinc-500 text-xs">⋮</span>
-          </div>
-          <div class="space-y-3">
-            <!-- Barra segmentada estilo Pierre -->
-            <div id="miniSegmentBar" class="flex h-2.5 w-full rounded-full overflow-hidden bg-zinc-800 gap-0.5"></div>
+        <button id="togglePrivacyDesktop" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-zinc-300 transition">
+          <span>Ocultar valores</span>
+          <span class="text-zinc-500">👁</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== ÁREA PRINCIPAL ==================== -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Header Mobile (oculto no desktop) -->
+      <header class="md:hidden sticky top-0 z-20 backdrop-blur-xl bg-black/75 border-b border-borderSubtle/60 px-4 py-3.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-surface border border-white/10 flex items-center justify-center">
+              <svg class="w-7 h-7"><use href="#moni-pig"/></svg>
+            </div>
             <div>
-              <p class="text-xs text-zinc-400" id="cardExpenseLabel">Gastos / Mês</p>
-              <p id="kpiExpense" class="sensitive text-lg font-semibold tracking-tight mt-0.5">R$ 0,00</p>
-              <p id="kpiCatCount" class="text-[11px] text-zinc-500 mt-0.5">0 categorias</p>
+              <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-medium">Moni</p>
+              <p class="text-sm font-semibold leading-tight" id="mobileMonthLabel">Dezembro</p>
             </div>
           </div>
-        </button>
-      </div>
 
-      <!-- Card Heatmap Mensal estilo GitHub/Pierre -->
-      <div class="rounded-[26px] p-4 bg-surface border border-borderSubtle space-y-3">
-        <div class="flex items-start justify-between">
-          <div>
-            <p class="text-xs text-zinc-400">Ritmo de gastos no mês</p>
-            <p id="kpiExpenseBig" class="sensitive text-2xl font-semibold tracking-tight mt-0.5">R$ 0,00</p>
+          <button id="togglePrivacyMobile" title="Ocultar valores" class="spring w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Pills mobile -->
+        <nav class="flex items-center gap-2 mt-3 overflow-x-auto">
+          <button data-tab="overview" class="top-pill px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white text-black">Visão geral</button>
+          <button data-tab="analytics" class="top-pill px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white/5 border border-white/10 text-zinc-300">Gastos</button>
+          <button data-tab="investments" class="top-pill px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-white/5 border border-white/10 text-zinc-300">Investimentos</button>
+        </nav>
+      </header>
+
+      <!-- Conteúdo -->
+      <main class="flex-1 p-4 md:p-8 pb-32 md:pb-12 space-y-6">
+
+        <!-- ========== ABA 1: VISÃO GERAL ========== -->
+        <section id="tab-overview" class="tab-panel space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h1 class="text-2xl md:text-3xl font-semibold tracking-tight">Visão geral</h1>
+              <p class="text-sm text-zinc-400 mt-0.5">Seu mês organizado com a Moni</p>
+            </div>
+            <p id="moniTeaser" class="text-xs text-limeNeon bg-limeSoft border border-limeNeon/25 px-3 py-1.5 rounded-full w-fit">
+              Calculando insights do mês...
+            </p>
           </div>
-          <button onclick="switchTab('analytics')" class="text-zinc-500 hover:text-white text-lg leading-none">›</button>
-        </div>
-        <div id="heatmapGrid" class="grid grid-cols-10 gap-1.5 pt-1"></div>
-        <div class="flex items-center justify-between text-[11px] text-zinc-500 pt-1">
-          <span>Dias sem gasto em cinza</span>
-          <span class="flex items-center gap-1">
-            <span class="w-2.5 h-2.5 rounded-[3px] bg-limeNeon"></span> maior gasto
-          </span>
-        </div>
-      </div>
 
-      <!-- Card Prompt Rápido da Moni -->
-      <button onclick="openMoni()" class="spring w-full rounded-[24px] p-4 bg-surface border border-borderSubtle hover:border-limeNeon/40 flex items-center justify-between text-left">
-        <div>
-          <p class="text-sm font-medium text-white">Pergunte à Moni</p>
-          <p id="moniTeaser" class="text-xs text-zinc-400 mt-0.5">Toque para ver a análise rápida do seu mês.</p>
-        </div>
-        <div class="w-8 h-8 rounded-full bg-limeSoft border border-limeNeon/30 flex items-center justify-center text-limeNeon text-xs font-bold">
-          ✦
-        </div>
-      </button>
+          <!-- Grid Responsivo (1 col mobile, 12 col desktop) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
-      <!-- Últimos Lançamentos -->
-      <div class="rounded-[26px] p-4 bg-surface border border-borderSubtle space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-semibold">Últimos movimentos</h2>
-          <button onclick="openAddModal('expense')" class="text-xs font-medium text-limeNeon hover:underline">+ Adicionar</button>
-        </div>
-        <div id="recentList" class="divide-y divide-white/5 text-sm"></div>
-      </div>
-    </main>
+            <!-- Coluna Esquerda (KPIs + Heatmap) -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Saldo -->
+                <button onclick="openAddModal('income')" class="spring text-left rounded-[26px] p-5 bg-surface border border-borderSubtle hover:border-white/20 flex flex-col justify-between min-h-[148px]">
+                  <div class="flex items-center justify-between">
+                    <span class="flex -space-x-2">
+                      <span class="w-7 h-7 rounded-full bg-violet-500"></span>
+                      <span class="w-7 h-7 rounded-full bg-amber-300"></span>
+                      <span class="w-7 h-7 rounded-full bg-emerald-500"></span>
+                    </span>
+                    <span class="text-xs text-zinc-500">+ Entrada</span>
+                  </div>
+                  <div class="mt-4">
+                    <p class="text-xs text-zinc-400">Saldo disponível</p>
+                    <p id="kpiBalance" class="sensitive text-2xl font-semibold tracking-tight mt-0.5">R$ 0,00</p>
+                    <p id="kpiTxCount" class="text-[11px] text-zinc-500 mt-0.5">0 lançamentos</p>
+                  </div>
+                </button>
 
-    <!-- ==================== ABA 2: GASTOS (BOLHAS + DONUT) ==================== -->
-    <section id="tab-analytics" class="tab-panel hidden space-y-5">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-2xl font-semibold tracking-tight">Gastos</h2>
-          <p class="text-xs text-zinc-400">Cada gasto separado por categoria</p>
-        </div>
-        <button onclick="openAddModal('expense')" class="spring px-3.5 py-2 rounded-full bg-limeNeon text-black text-xs font-semibold">
-          + Lançar
-        </button>
-      </div>
+                <!-- Gastos -->
+                <button onclick="switchTab('analytics')" class="spring text-left rounded-[26px] p-5 bg-surface border border-borderSubtle hover:border-white/20 flex flex-col justify-between min-h-[148px]">
+                  <div id="miniSegmentBar" class="flex h-2.5 w-full rounded-full overflow-hidden bg-zinc-800 gap-0.5"></div>
+                  <div class="mt-4">
+                    <p class="text-xs text-zinc-400">Gastos do mês</p>
+                    <p id="kpiExpense" class="sensitive text-2xl font-semibold tracking-tight mt-0.5">R$ 0,00</p>
+                    <p id="kpiCatCount" class="text-[11px] text-zinc-500 mt-0.5">0 categorias</p>
+                  </div>
+                </button>
+              </div>
 
-      <!-- Toggle Bolhas / Anel -->
-      <div class="grid grid-cols-2 p-1 rounded-full bg-surface border border-borderSubtle">
-        <button id="viewBubbleBtn" onclick="setChartMode('bubble')" class="py-2 rounded-full text-xs font-medium transition bg-white text-black">
-          Bolhas
-        </button>
-        <button id="viewDonutBtn" onclick="setChartMode('donut')" class="py-2 rounded-full text-xs font-medium transition text-zinc-400">
-          Anel
-        </button>
-      </div>
+              <!-- Heatmap -->
+              <div class="rounded-[26px] p-5 bg-surface border border-borderSubtle space-y-3">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <p class="text-xs text-zinc-400">Ritmo de gastos diários</p>
+                    <p id="kpiExpenseBig" class="sensitive text-xl font-semibold tracking-tight mt-0.5">R$ 0,00</p>
+                  </div>
+                  <span class="text-[11px] text-zinc-500">30 dias</span>
+                </div>
+                <div id="heatmapGrid" class="grid grid-cols-10 gap-1.5 pt-1"></div>
+              </div>
+            </div>
 
-      <!-- Palco dos gráficos SVG -->
-      <div class="rounded-[28px] p-5 bg-surface border border-borderSubtle flex flex-col items-center justify-center min-h-[260px]">
-        <div id="bubbleContainer" class="w-full flex items-center justify-center"></div>
-        <div id="donutContainer" class="hidden w-full flex flex-col items-center justify-center"></div>
-      </div>
+            <!-- Coluna Direita (Últimos movimentos) -->
+            <div class="lg:col-span-5 rounded-[26px] p-5 bg-surface border border-borderSubtle flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-semibold">Últimos movimentos</h2>
+                <button onclick="openAddModal('expense')" class="text-xs font-medium text-limeNeon hover:underline">+ Lançar</button>
+              </div>
+              <div id="recentList" class="divide-y divide-white/5 text-sm flex-1 overflow-y-auto max-h-[380px] pr-1"></div>
+            </div>
 
-      <!-- Lista de Categorias -->
-      <div class="space-y-2.5">
-        <p class="text-xs text-zinc-400 px-1">Detalhamento por categoria</p>
-        <div id="categoryBreakdown" class="space-y-2"></div>
-      </div>
-    </section>
+          </div>
+        </section>
 
-    <!-- ==================== ABA 3: INVESTIMENTOS ==================== -->
-    <section id="tab-investments" class="tab-panel hidden space-y-5">
-      <div class="flex items-start justify-between">
-        <div>
-          <p class="text-xs text-zinc-400">Valor investido</p>
-          <h2 id="invTotalBig" class="sensitive text-3xl font-semibold tracking-tight mt-0.5">R$ 0,00</h2>
-          <p class="text-xs text-limeNeon mt-1 flex items-center gap-1">
-            <span>↗</span> <span id="invYieldHint">Rendimento estimado em +10,5% a.a.</span>
-          </p>
-        </div>
-        <button onclick="openInvModal()" class="spring px-5 py-2.5 rounded-full bg-limeNeon text-black text-xs font-semibold">
-          Aportar
-        </button>
-      </div>
+        <!-- ========== ABA 2: GASTOS ========== -->
+        <section id="tab-analytics" class="tab-panel hidden space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Gastos por categoria</h2>
+              <p class="text-sm text-zinc-400 mt-0.5">Alterne entre bolhas e anel</p>
+            </div>
+            <button onclick="openAddModal('expense')" class="spring px-4 py-2 rounded-full bg-limeNeon text-black text-xs font-semibold">
+              + Lançar
+            </button>
+          </div>
 
-      <!-- Gráfico de área/linha neon estilo Pierre -->
-      <div class="rounded-[28px] p-4 bg-surface border border-borderSubtle">
-        <svg id="invChartSvg" viewBox="0 0 360 150" class="w-full h-40 overflow-visible"></svg>
-      </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Palco gráfico -->
+            <div class="lg:col-span-7 rounded-[28px] p-6 bg-surface border border-borderSubtle space-y-4">
+              <div class="grid grid-cols-2 max-w-[240px] p-1 rounded-full bg-black border border-borderSubtle">
+                <button id="viewBubbleBtn" onclick="setChartMode('bubble')" class="py-1.5 rounded-full text-xs font-medium transition bg-white text-black">Bolhas</button>
+                <button id="viewDonutBtn" onclick="setChartMode('donut')" class="py-1.5 rounded-full text-xs font-medium transition text-zinc-400">Anel</button>
+              </div>
+              <div class="flex items-center justify-center min-h-[260px]">
+                <div id="bubbleContainer" class="w-full flex items-center justify-center"></div>
+                <div id="donutContainer" class="hidden w-full flex flex-col items-center justify-center"></div>
+              </div>
+            </div>
 
-      <!-- Seus títulos -->
-      <div class="space-y-3">
-        <div class="flex items-center justify-between px-1">
-          <h3 id="invTitleCount" class="text-sm font-semibold">Seus ativos (0)</h3>
-        </div>
-        <div id="invList" class="space-y-2.5"></div>
-      </div>
-    </section>
+            <!-- Breakdown -->
+            <div class="lg:col-span-5 space-y-2.5">
+              <p class="text-xs text-zinc-400 px-1">Detalhamento</p>
+              <div id="categoryBreakdown" class="space-y-2"></div>
+            </div>
+          </div>
+        </section>
 
+        <!-- ========== ABA 3: INVESTIMENTOS ========== -->
+        <section id="tab-investments" class="tab-panel hidden space-y-6">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs text-zinc-400">Valor investido</p>
+              <h2 id="invTotalBig" class="sensitive text-3xl font-semibold tracking-tight mt-0.5">R$ 0,00</h2>
+              <p class="text-xs text-limeNeon mt-1">↗ Rendimento estimado em +10,5% a.a.</p>
+            </div>
+            <button onclick="openInvModal()" class="spring px-5 py-2.5 rounded-full bg-limeNeon text-black text-xs font-semibold">
+              + Aportar
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 rounded-[28px] p-5 bg-surface border border-borderSubtle">
+              <svg id="invChartSvg" viewBox="0 0 360 150" class="w-full h-48 overflow-visible"></svg>
+            </div>
+            <div class="lg:col-span-5 space-y-2.5">
+              <h3 id="invTitleCount" class="text-sm font-semibold px-1">Seus ativos (0)</h3>
+              <div id="invList" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
   </div>
 
-  <!-- ==================== DOCK INFERIOR FLUTUANTE ==================== -->
-  <div class="fixed bottom-5 inset-x-0 z-30 flex justify-center px-4 pointer-events-none">
+  <!-- ==================== DOCK INFERIOR (APENAS MOBILE) ==================== -->
+  <div class="md:hidden fixed bottom-5 inset-x-0 z-30 flex justify-center px-4 pointer-events-none">
     <div class="pointer-events-auto flex items-center gap-2">
-      <div class="flex items-center gap-1 p-1.5 rounded-full bg-zinc-900/90 backdrop-blur-xl border border-white/10 shadow-2xl">
+      <div class="flex items-center gap-1 p-1.5 rounded-full bg-zinc-900/95 backdrop-blur-xl border border-white/10 shadow-2xl">
         <button onclick="switchTab('overview')" data-dock="overview" class="dock-btn w-11 h-11 rounded-full flex items-center justify-center transition bg-limeSoft text-limeNeon">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
           </svg>
         </button>
-        <button onclick="switchTab('analytics')" data-dock="analytics" class="dock-btn w-11 h-11 rounded-full flex items-center justify-center transition text-zinc-400 hover:text-white">
+        <button onclick="switchTab('analytics')" data-dock="analytics" class="dock-btn w-11 h-11 rounded-full flex items-center justify-center transition text-zinc-400">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>
           </svg>
         </button>
-        <button onclick="openAddModal('expense')" class="spring w-11 h-11 rounded-full flex items-center justify-center text-zinc-200 hover:bg-white/10" title="Novo lançamento">
+        <button onclick="openAddModal('expense')" class="spring w-11 h-11 rounded-full flex items-center justify-center text-zinc-200">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
           </svg>
         </button>
       </div>
 
-      <!-- Botão flutuante da Moni (personagem original) -->
-      <button onclick="openMoni()" aria-label="Abrir Moni" class="moni-fab moni-float w-14 h-14 rounded-full bg-zinc-900/95 backdrop-blur-xl border border-white/15 shadow-2xl flex items-center justify-center">
-        <svg class="moni-character w-9 h-9" viewBox="0 0 48 48" fill="none">
-          <!-- Silhueta corujinha/mascote Moni em traço branco estilo minimalista -->
-          <path d="M11 19L14 9L20 15H28L34 9L37 19C39 23 39 32 34 36C30 39 18 39 14 36C9 32 9 23 11 19Z" stroke="#FFFFFF" stroke-width="2.8" stroke-linejoin="round"/>
-          <!-- Óculos estilizados da Moni -->
-          <path class="moni-blink" d="M15 24C15 22.5 16.5 21.5 19 21.5C21.5 21.5 23 22.5 23 24C23 25.5 21.5 26.5 19 26.5C16.5 26.5 15 25.5 15 24Z" fill="#C4F500"/>
-          <path class="moni-blink" d="M25 24C25 22.5 26.5 21.5 29 21.5C31.5 21.5 33 22.5 33 24C33 25.5 31.5 26.5 29 26.5C26.5 26.5 25 25.5 25 24Z" fill="#C4F500"/>
-          <path d="M23 24H25" stroke="#FFFFFF" stroke-width="2.2"/>
-          <!-- Bico/sorriso discreto -->
-          <path d="M22.2 29.5L24 31.5L25.8 29.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+      <!-- FAB Porquinho Moni Mobile -->
+      <button onclick="openMoni()" aria-label="Abrir Moni" class="moni-fab moni-float w-14 h-14 rounded-full bg-zinc-900/95 border border-white/15 shadow-2xl flex items-center justify-center">
+        <svg class="moni-character w-11 h-11"><use href="#moni-pig"/></svg>
       </button>
     </div>
   </div>
 
   <!-- ==================== MODAL: NOVO LANÇAMENTO ==================== -->
-  <div id="txModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="txModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <form id="txForm" class="w-full sm:max-w-[400px] rounded-t-[28px] sm:rounded-[28px] bg-surface border border-borderSubtle p-5 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-semibold">Novo lançamento</h3>
@@ -374,14 +414,12 @@
         </select>
         <input id="txDay" type="number" min="1" max="31" class="px-4 py-3 rounded-2xl bg-black border border-borderSubtle text-sm outline-none focus:border-limeNeon" placeholder="Dia" />
       </div>
-      <button type="submit" class="spring w-full py-3 rounded-2xl bg-limeNeon text-black font-semibold text-sm">
-        Salvar lançamento
-      </button>
+      <button type="submit" class="spring w-full py-3 rounded-2xl bg-limeNeon text-black font-semibold text-sm">Salvar</button>
     </form>
   </div>
 
   <!-- ==================== MODAL: NOVO INVESTIMENTO ==================== -->
-  <div id="invModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="invModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <form id="invForm" class="w-full sm:max-w-[400px] rounded-t-[28px] sm:rounded-[28px] bg-surface border border-borderSubtle p-5 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-semibold">Novo aporte</h3>
@@ -395,24 +433,17 @@
         <option value="Ações">Ações</option>
         <option value="Cripto">Cripto</option>
       </select>
-      <button type="submit" class="spring w-full py-3 rounded-2xl bg-limeNeon text-black font-semibold text-sm">
-        Registrar aporte
-      </button>
+      <button type="submit" class="spring w-full py-3 rounded-2xl bg-limeNeon text-black font-semibold text-sm">Registrar aporte</button>
     </form>
   </div>
 
   <!-- ==================== DRAWER DA MONI ==================== -->
-  <div id="moniDrawer" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="moniDrawer" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="w-full sm:max-w-[420px] rounded-t-[28px] sm:rounded-[28px] bg-surface border border-borderSubtle p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-black border border-white/15 flex items-center justify-center">
-            <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none">
-              <path d="M11 19L14 9L20 15H28L34 9L37 19C39 23 39 32 34 36C30 39 18 39 14 36C9 32 9 23 11 19Z" stroke="#FFFFFF" stroke-width="2.8" stroke-linejoin="round"/>
-              <circle cx="19" cy="24" r="3" fill="#C4F500"/>
-              <circle cx="29" cy="24" r="3" fill="#C4F500"/>
-              <path d="M22.2 29.5L24 31.5L25.8 29.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+          <div class="w-11 h-11 rounded-full bg-black border border-white/15 flex items-center justify-center">
+            <svg class="w-9 h-9"><use href="#moni-pig"/></svg>
           </div>
           <div>
             <p class="text-sm font-semibold">Moni</p>
@@ -421,9 +452,7 @@
         </div>
         <button onclick="closeModals()" class="text-zinc-400 hover:text-white p-1">✕</button>
       </div>
-
       <div id="moniBody" class="rounded-2xl p-4 bg-black border border-borderSubtle text-sm leading-relaxed space-y-2 text-zinc-200"></div>
-
       <div class="grid grid-cols-2 gap-2">
         <button onclick="runMoni('resumo')" class="spring py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium">Resumo do mês</button>
         <button onclick="runMoni('dica')" class="spring py-2.5 rounded-xl bg-limeSoft hover:bg-limeNeon/25 border border-limeNeon/30 text-limeNeon text-xs font-medium">Onde economizar</button>
@@ -445,7 +474,6 @@
 
     const fmt = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-    // Dados iniciais de exemplo caso esteja vazio (para já mostrar o app vivo)
     const defaultTx = [
       { desc: 'Salário', amount: 5200, type: 'income', category: 'Salário', day: 5 },
       { desc: 'Aluguel', amount: 1450, type: 'expense', category: 'Moradia', day: 8 },
@@ -460,14 +488,14 @@
     ];
 
     const state = {
-      tx: JSON.parse(localStorage.getItem('moni_v2_tx')) || defaultTx,
-      inv: JSON.parse(localStorage.getItem('moni_v2_inv')) || defaultInv,
+      tx: JSON.parse(localStorage.getItem('moni_v3_tx')) || defaultTx,
+      inv: JSON.parse(localStorage.getItem('moni_v3_inv')) || defaultInv,
       chartMode: 'bubble'
     };
 
     function save() {
-      localStorage.setItem('moni_v2_tx', JSON.stringify(state.tx));
-      localStorage.setItem('moni_v2_inv', JSON.stringify(state.inv));
+      localStorage.setItem('moni_v3_tx', JSON.stringify(state.tx));
+      localStorage.setItem('moni_v3_inv', JSON.stringify(state.inv));
     }
 
     function getCatTotals() {
@@ -485,12 +513,11 @@
       const invTotal = state.inv.reduce((a, b) => a + b.amount, 0);
       const cats = getCatTotals();
 
-      // Mês atual
       const monthName = new Date().toLocaleDateString('pt-BR', { month: 'long' });
-      document.getElementById('currentMonthLabel').textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
-      document.getElementById('cardExpenseLabel').textContent = `Gastos / ${monthName.charAt(0).toUpperCase() + monthName.slice(1)}`;
+      const label = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+      document.getElementById('mobileMonthLabel').textContent = label;
+      document.getElementById('desktopMonthLabel').textContent = label;
 
-      // KPIs
       document.getElementById('kpiBalance').textContent = fmt(balance);
       document.getElementById('kpiTxCount').textContent = `${state.tx.length} lançamentos`;
       document.getElementById('kpiExpense').textContent = fmt(expense);
@@ -499,18 +526,11 @@
       document.getElementById('invTotalBig').textContent = fmt(invTotal);
       document.getElementById('invTitleCount').textContent = `Seus ativos (${state.inv.length})`;
 
-      // Barra segmentada no card de gastos
       const bar = document.getElementById('miniSegmentBar');
-      if (expense > 0) {
-        bar.innerHTML = cats.slice(0, 4).map(([cat, val]) => {
-          const pct = Math.max(8, (val / expense) * 100);
-          return `<div style="width:${pct}%; background:${CAT_COLORS[cat] || '#A1A1AA'}" class="h-full rounded-full"></div>`;
-        }).join('');
-      } else {
-        bar.innerHTML = '<div class="w-full h-full bg-zinc-800 rounded-full"></div>';
-      }
+      bar.innerHTML = expense > 0
+        ? cats.slice(0, 4).map(([cat, val]) => `<div style="width:${Math.max(8, (val / expense) * 100)}%; background:${CAT_COLORS[cat] || '#A1A1AA'}" class="h-full rounded-full"></div>`).join('')
+        : '<div class="w-full h-full bg-zinc-800 rounded-full"></div>';
 
-      // Heatmap 30 dias
       const daily = {};
       state.tx.filter(t => t.type === 'expense').forEach(t => {
         const d = Math.min(30, Math.max(1, Number(t.day) || 1));
@@ -518,51 +538,46 @@
       });
       const maxDay = Math.max(1, ...Object.values(daily));
       document.getElementById('heatmapGrid').innerHTML = Array.from({ length: 30 }, (_, i) => {
-        const d = i + 1;
-        const val = daily[d] || 0;
+        const d = i + 1, val = daily[d] || 0;
         let bg = '#1A1A20';
         if (val > 0) {
           const r = val / maxDay;
           bg = r > 0.65 ? '#C4F500' : r > 0.35 ? '#84CC16' : '#3F6212';
         }
-        return `<div title="Dia ${d}: ${fmt(val)}" style="background:${bg}" class="aspect-square rounded-[5px] transition hover:scale-110"></div>`;
+        return `<div title="Dia ${d}: ${fmt(val)}" style="background:${bg}" class="aspect-square rounded-[6px] transition hover:scale-110"></div>`;
       }).join('');
 
-      // Teaser da Moni
-      if (cats.length > 0) {
-        const pctTop = expense > 0 ? Math.round((cats[0][1] / expense) * 100) : 0;
-        document.getElementById('moniTeaser').textContent = `${cats[0][0]} representa ${pctTop}% dos seus gastos. Toque para detalhes.`;
-      }
+      document.getElementById('moniTeaser').textContent = cats.length
+        ? `${cats[0][0]} é ${Math.round((cats[0][1] / expense) * 100)}% dos seus gastos`
+        : 'Adicione seu primeiro gasto';
 
-      // Últimos movimentos
-      document.getElementById('recentList').innerHTML = state.tx.slice(0, 6).map((t, i) => `
+      document.getElementById('recentList').innerHTML = state.tx.map((t, i) => `
         <div class="flex items-center justify-between py-3">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-black" style="background:${CAT_COLORS[t.category] || '#A1A1AA'}">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-xs font-bold text-black" style="background:${CAT_COLORS[t.category] || '#A1A1AA'}">
               ${t.category.slice(0, 2).toUpperCase()}
             </span>
-            <div>
-              <p class="font-medium text-zinc-100 leading-tight">${t.desc}</p>
+            <div class="min-w-0">
+              <p class="font-medium text-zinc-100 leading-tight truncate">${t.desc}</p>
               <p class="text-[11px] text-zinc-500 mt-0.5">${t.category} • dia ${t.day || 1}</p>
             </div>
           </div>
-          <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2.5 shrink-0">
             <span class="sensitive font-medium ${t.type === 'income' ? 'text-limeNeon' : 'text-zinc-200'}">
               ${t.type === 'income' ? '+' : '-'}${fmt(t.amount)}
             </span>
             <button onclick="removeTx(${i})" class="text-zinc-600 hover:text-rose-400 text-xs">✕</button>
           </div>
         </div>
-      `).join('') || '<p class="text-zinc-500 py-4 text-center text-xs">Nenhum lançamento ainda.</p>';
+      `).join('') || '<p class="text-zinc-500 py-6 text-center text-xs">Nenhum lançamento ainda.</p>';
 
       renderAnalyticsCharts(cats, expense);
-      renderInvestments(invTotal);
+      renderInvestments();
     }
 
     function renderAnalyticsCharts(cats, total) {
-      // BOLHAS
       const bubbleBox = document.getElementById('bubbleContainer');
-      if (cats.length === 0) {
+      if (!cats.length) {
         bubbleBox.innerHTML = '<p class="text-xs text-zinc-500">Sem gastos registrados neste mês.</p>';
       } else {
         const positions = [
@@ -573,27 +588,24 @@
           { cx: 285, cy: 120, maxR: 22 }
         ];
         const topVal = cats[0][1];
-        const circles = cats.slice(0, 5).map(([cat, val], idx) => {
-          const p = positions[idx];
-          const r = Math.max(20, Math.round(p.maxR * Math.sqrt(val / topVal)));
-          const pct = Math.round((val / total) * 100);
-          const color = CAT_COLORS[cat] || '#A1A1AA';
-          return `
-            <g>
+        bubbleBox.innerHTML = `<svg viewBox="0 0 340 220" class="w-full max-w-[380px]">${
+          cats.slice(0, 5).map(([cat, val], idx) => {
+            const p = positions[idx];
+            const r = Math.max(20, Math.round(p.maxR * Math.sqrt(val / topVal)));
+            const pct = Math.round((val / total) * 100);
+            const color = CAT_COLORS[cat] || '#A1A1AA';
+            return `<g>
               <circle cx="${p.cx}" cy="${p.cy}" r="${r}" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="2"/>
               <text x="${p.cx}" y="${p.cy - 2}" text-anchor="middle" fill="#FFFFFF" font-size="${r > 35 ? 13 : 10}" font-weight="600">${pct}%</text>
               <text x="${p.cx}" y="${p.cy + 12}" text-anchor="middle" fill="#D4D4D8" font-size="${r > 35 ? 10 : 8}">${cat.slice(0, 8)}</text>
-            </g>
-          `;
-        }).join('');
-        bubbleBox.innerHTML = `<svg viewBox="0 0 340 220" class="w-full max-w-[340px]">${circles}</svg>`;
+            </g>`;
+          }).join('')
+        }</svg>`;
       }
 
-      // DONUT
       const donutBox = document.getElementById('donutContainer');
-      if (cats.length > 0) {
-        const radius = 78;
-        const circ = 2 * Math.PI * radius;
+      if (cats.length) {
+        const radius = 78, circ = 2 * Math.PI * radius;
         let offset = 0;
         const segs = cats.map(([cat, val]) => {
           const frac = val / total;
@@ -603,47 +615,33 @@
           return seg;
         }).join('');
         const shortTotal = total >= 1000 ? `${(total / 1000).toFixed(1).replace('.', ',')} mil` : fmt(total);
-        donutBox.innerHTML = `
-          <svg viewBox="0 0 200 200" class="w-52 h-52">
-            ${segs}
-            <text x="100" y="96" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700" class="sensitive">${shortTotal}</text>
-            <text x="100" y="116" text-anchor="middle" fill="#A1A1AA" font-size="11">gastos esse mês</text>
-          </svg>
-        `;
+        donutBox.innerHTML = `<svg viewBox="0 0 200 200" class="w-56 h-56">
+          ${segs}
+          <text x="100" y="96" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700" class="sensitive">${shortTotal}</text>
+          <text x="100" y="116" text-anchor="middle" fill="#A1A1AA" font-size="11">gastos esse mês</text>
+        </svg>`;
       } else {
         donutBox.innerHTML = '<p class="text-xs text-zinc-500">Sem gastos registrados.</p>';
       }
 
-      // Lista de categorias
-      document.getElementById('categoryBreakdown').innerHTML = cats.map(([cat, val]) => {
-        const pct = total > 0 ? Math.round((val / total) * 100) : 0;
-        const color = CAT_COLORS[cat] || '#A1A1AA';
-        return `
-          <div class="rounded-2xl p-3.5 bg-surface border border-borderSubtle flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-black" style="background:${color}">
-                ${cat.slice(0, 2).toUpperCase()}
-              </span>
-              <div>
-                <p class="text-sm font-medium">${cat}</p>
-                <p class="text-[11px] text-zinc-500">${pct}% do total</p>
-              </div>
+      document.getElementById('categoryBreakdown').innerHTML = cats.map(([cat, val]) => `
+        <div class="rounded-2xl p-3.5 bg-surface border border-borderSubtle flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-black" style="background:${CAT_COLORS[cat] || '#A1A1AA'}">${cat.slice(0, 2).toUpperCase()}</span>
+            <div>
+              <p class="text-sm font-medium">${cat}</p>
+              <p class="text-[11px] text-zinc-500">${Math.round((val / total) * 100)}% do total</p>
             </div>
-            <span class="sensitive text-sm font-semibold">${fmt(val)}</span>
           </div>
-        `;
-      }).join('');
+          <span class="sensitive text-sm font-semibold">${fmt(val)}</span>
+        </div>
+      `).join('');
     }
 
-    function renderInvestments(total) {
+    function renderInvestments() {
       const svg = document.getElementById('invChartSvg');
-      const base = Math.max(1000, total);
-      const pts = [0.62, 0.71, 0.74, 0.81, 0.88, 1.0].map((m, i) => ({
-        x: i * 72,
-        y: 130 - (m - 0.5) * 200
-      }));
+      const pts = [0.62, 0.71, 0.74, 0.81, 0.88, 1.0].map((m, i) => ({ x: i * 72, y: 130 - (m - 0.5) * 200 }));
       const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
-      const areaPath = `${linePath} L360,150 L0,150 Z`;
       const last = pts[pts.length - 1];
       svg.innerHTML = `
         <defs>
@@ -652,7 +650,7 @@
             <stop offset="100%" stop-color="#C4F500" stop-opacity="0"/>
           </linearGradient>
         </defs>
-        <path d="${areaPath}" fill="url(#limeGrad)"/>
+        <path d="${linePath} L360,150 L0,150 Z" fill="url(#limeGrad)"/>
         <path d="${linePath}" fill="none" stroke="#C4F500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="${last.x}" cy="${last.y}" r="4.5" fill="#C4F500"/>
       `;
@@ -668,63 +666,45 @@
             <button onclick="removeInv(${i})" class="text-zinc-600 hover:text-rose-400 text-xs">✕</button>
           </div>
         </div>
-      `).join('') || '<p class="text-xs text-zinc-500 text-center py-4">Nenhum ativo cadastrado ainda.</p>';
+      `).join('') || '<p class="text-xs text-zinc-500 text-center py-4">Nenhum ativo cadastrado.</p>';
     }
 
-    // Navegação
     function switchTab(name) {
-      ['overview', 'analytics', 'investments'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== name);
+      ['overview', 'analytics', 'investments'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== name));
+      document.querySelectorAll('.top-pill').forEach(b => {
+        const a = b.dataset.tab === name;
+        b.className = `top-pill px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${a ? 'bg-white text-black' : 'bg-white/5 border border-white/10 text-zinc-300'}`;
       });
-      document.querySelectorAll('.top-pill').forEach(btn => {
-        const active = btn.dataset.tab === name;
-        btn.className = `top-pill relative px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition ${
-          active
-            ? 'bg-white text-black'
-            : 'bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10'
-        }`;
+      document.querySelectorAll('.side-nav').forEach(b => {
+        const a = b.dataset.tab === name;
+        b.className = `side-nav w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium transition ${a ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'}`;
       });
-      document.querySelectorAll('.dock-btn').forEach(btn => {
-        const active = btn.dataset.dock === name;
-        btn.className = `dock-btn w-11 h-11 rounded-full flex items-center justify-center transition ${
-          active ? 'bg-limeSoft text-limeNeon' : 'text-zinc-400 hover:text-white'
-        }`;
+      document.querySelectorAll('.dock-btn').forEach(b => {
+        const a = b.dataset.dock === name;
+        b.className = `dock-btn w-11 h-11 rounded-full flex items-center justify-center transition ${a ? 'bg-limeSoft text-limeNeon' : 'text-zinc-400'}`;
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    document.querySelectorAll('.top-pill').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
     function setChartMode(mode) {
       state.chartMode = mode;
       document.getElementById('bubbleContainer').classList.toggle('hidden', mode !== 'bubble');
       document.getElementById('donutContainer').classList.toggle('hidden', mode !== 'donut');
-      document.getElementById('viewBubbleBtn').className = `py-2 rounded-full text-xs font-medium transition ${mode === 'bubble' ? 'bg-white text-black' : 'text-zinc-400'}`;
-      document.getElementById('viewDonutBtn').className = `py-2 rounded-full text-xs font-medium transition ${mode === 'donut' ? 'bg-white text-black' : 'text-zinc-400'}`;
+      document.getElementById('viewBubbleBtn').className = `py-1.5 rounded-full text-xs font-medium transition ${mode === 'bubble' ? 'bg-white text-black' : 'text-zinc-400'}`;
+      document.getElementById('viewDonutBtn').className = `py-1.5 rounded-full text-xs font-medium transition ${mode === 'donut' ? 'bg-white text-black' : 'text-zinc-400'}`;
     }
 
-    // Modais
-    function openAddModal(type) {
-      setTxType(type);
-      document.getElementById('txDay').value = new Date().getDate();
-      document.getElementById('txModal').classList.remove('hidden');
-    }
-    function openInvModal() {
-      document.getElementById('invModal').classList.remove('hidden');
-    }
-    function openMoni() {
-      document.getElementById('moniDrawer').classList.remove('hidden');
-      runMoni('resumo');
-    }
-    function closeModals() {
-      ['txModal', 'invModal', 'moniDrawer'].forEach(id => document.getElementById(id).classList.add('hidden'));
-    }
+    function openAddModal(type) { setTxType(type); document.getElementById('txDay').value = new Date().getDate(); document.getElementById('txModal').classList.remove('hidden'); }
+    function openInvModal() { document.getElementById('invModal').classList.remove('hidden'); }
+    function openMoni() { document.getElementById('moniDrawer').classList.remove('hidden'); runMoni('resumo'); }
+    function closeModals() { ['txModal', 'invModal', 'moniDrawer'].forEach(id => document.getElementById(id).classList.add('hidden')); }
     function setTxType(type) {
       document.getElementById('txType').value = type;
       document.getElementById('btnTypeExpense').className = `py-2 rounded-full text-xs font-semibold transition ${type === 'expense' ? 'bg-white text-black' : 'text-zinc-400'}`;
       document.getElementById('btnTypeIncome').className = `py-2 rounded-full text-xs font-semibold transition ${type === 'income' ? 'bg-white text-black' : 'text-zinc-400'}`;
     }
 
-    // CRUD
     document.getElementById('txForm').addEventListener('submit', e => {
       e.preventDefault();
       state.tx.unshift({
@@ -734,8 +714,7 @@
         category: document.getElementById('txCategory').value,
         day: parseInt(document.getElementById('txDay').value, 10) || new Date().getDate()
       });
-      e.target.reset();
-      save(); render(); closeModals();
+      e.target.reset(); save(); render(); closeModals();
     });
     document.getElementById('invForm').addEventListener('submit', e => {
       e.preventDefault();
@@ -744,18 +723,15 @@
         amount: parseFloat(document.getElementById('invAmount').value),
         cls: document.getElementById('invClass').value
       });
-      e.target.reset();
-      save(); render(); closeModals();
+      e.target.reset(); save(); render(); closeModals();
     });
     function removeTx(i) { state.tx.splice(i, 1); save(); render(); }
     function removeInv(i) { state.inv.splice(i, 1); save(); render(); }
 
-    // Privacidade
-    document.getElementById('togglePrivacy').addEventListener('click', () => {
-      document.body.classList.toggle('privacy-blur');
+    ['togglePrivacyMobile', 'togglePrivacyDesktop'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => document.body.classList.toggle('privacy-blur'));
     });
 
-    // Inteligência local da Moni
     function runMoni(mode) {
       const box = document.getElementById('moniBody');
       const income = state.tx.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
@@ -765,24 +741,13 @@
 
       if (mode === 'resumo') {
         const rate = income > 0 ? Math.round((balance / income) * 100) : 0;
-        box.innerHTML = `
-          <p><strong>Resumo do mês:</strong> você teve <strong>${fmt(income)}</strong> de entradas e <strong>${fmt(expense)}</strong> de saídas.</p>
-          <p class="${balance >= 0 ? 'text-limeNeon' : 'text-rose-400'}">
-            ${balance >= 0 ? `Saldo positivo de ${fmt(balance)} (${rate}% guardado).` : `Atenção: déficit de ${fmt(Math.abs(balance))}.`}
-          </p>
-        `;
+        box.innerHTML = `<p><strong>Resumo do mês:</strong> ${fmt(income)} de entradas e ${fmt(expense)} de saídas.</p>
+          <p class="${balance >= 0 ? 'text-limeNeon' : 'text-rose-400'}">${balance >= 0 ? `Saldo positivo de ${fmt(balance)} (${rate}% guardado).` : `Atenção: déficit de ${fmt(Math.abs(balance))}.`}</p>`;
       } else {
-        if (!cats.length) {
-          box.innerHTML = 'Adicione algum gasto para eu identificar onde você pode economizar.';
-          return;
-        }
+        if (!cats.length) { box.innerHTML = 'Adicione algum gasto para eu identificar onde economizar.'; return; }
         const [topCat, topVal] = cats[0];
-        const pct = Math.round((topVal / expense) * 100);
-        const cut15 = topVal * 0.15;
-        box.innerHTML = `
-          <p>Seu maior peso agora é <strong>${topCat}</strong> (${fmt(topVal)}, <strong>${pct}%</strong> do total).</p>
-          <p class="text-zinc-400">Se você reduzir apenas <strong>15%</strong> nessa categoria, sobram <strong class="text-limeNeon">${fmt(cut15)}</strong> a mais por mês para investir.</p>
-        `;
+        box.innerHTML = `<p>Seu maior peso é <strong>${topCat}</strong> (${fmt(topVal)}, <strong>${Math.round((topVal / expense) * 100)}%</strong>).</p>
+          <p class="text-zinc-400">Reduzindo <strong>15%</strong>, sobram <strong class="text-limeNeon">${fmt(topVal * 0.15)}</strong> a mais para investir.</p>`;
       }
     }
 
