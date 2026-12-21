@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Moni — Gestão Financeira</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0B0D10" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bgDark: '#0B0D10',
+            cardDark: '#14171D',
+            borderDark: '#232832',
+            accent: '#34D399',
+            accentGold: '#FBBF24'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      overflow-x: clip;
+      overflow-y: auto;
+      overscroll-behavior-y: none;
+    }
+    body {
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Animação spring suave */
+    .spring-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    .spring-card:active {
+      transform: scale(0.985);
+    }
+    /* Shimmer na barra de meta */
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .shimmer-bar {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer-bar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      animation: shimmer 2.4s infinite;
+    }
+    /* Mascote Moni animações */
+    @keyframes floatMoni {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .moni-float {
+      animation: floatMoni 3.2s ease-in-out infinite;
+    }
+    @keyframes blinkMoni {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    .moni-eye {
+      transform-origin: center;
+      animation: blinkMoni 4.2s infinite;
+    }
+    .moni-btn:hover .moni-svg {
+      transform: rotate(-6deg) scale(1.06);
+    }
+    .moni-svg {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    /* Blur privacidade */
+    .privacy-blur .sensitive {
+      filter: blur(8px);
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-bgDark dark:text-zinc-100 transition-colors duration-300">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-white/80 dark:bg-bgDark/80 border-b border-zinc-200/70 dark:border-borderDark/70">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <!-- Mini Logo Moni -->
+        <div class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+          <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none">
+            <circle cx="16" cy="16" r="11" stroke="#34D399" stroke-width="2.5"/>
+            <path d="M11 19V13L16 17L21 13V19" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="font-semibold text-lg tracking-tight">Moni</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="togglePrivacy" title="Ocultar/Mostrar valores" class="p-2 rounded-xl hover:bg-zinc-200/70 dark:hover:bg-white/5 transition">
+          <svg id="eyeIcon" class="w-5 h-5 text-zinc-500 dark:text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+        <button id="toggleTheme" title="Alternar tema" class="p-2 rounded-xl hover:bg-zinc-200/70 dark:hover:bg-white/5 transition">
+          <svg class="w-5 h-5 text-zinc-500 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="max-w-4xl mx-auto px-4 pb-3">
+      <nav class="inline-flex p-1 rounded-2xl bg-zinc-200/70 dark:bg-cardDark border border-transparent dark:border-borderDark w-full sm:w-auto">
+        <button data-tab="overview" class="tab-btn flex-1 sm:flex-none px-4 py-1.5 rounded-xl text-sm font-medium transition bg-white dark:bg-zinc-800 shadow-sm text-zinc-900 dark:text-white">Visão Geral</button>
+        <button data-tab="transactions" class="tab-btn flex-1 sm:flex-none px-4 py-1.5 rounded-xl text-sm font-medium transition text-zinc-500 dark:text-zinc-400">Lançamentos</button>
+        <button data-tab="investments" class="tab-btn flex-1 sm:flex-none px-4 py-1.5 rounded-xl text-sm font-medium transition text-zinc-500 dark:text-zinc-400">Investimentos</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 pb-28 space-y-6">
+
+    <!-- ABA 1: VISÃO GERAL -->
+    <section id="tab-overview" class="space-y-5">
+      <!-- Saldo Principal -->
+      <div class="spring-card rounded-3xl p-6 bg-white dark:bg-cardDark border border-zinc-200/70 dark:border-borderDark">
+        <p class="text-sm text-zinc-500 dark:text-zinc-400">Saldo disponível do mês</p>
+        <h1 id="kpiBalance" class="sensitive text-4xl font-semibold tracking-tight mt-1">R$ 0,00</h1>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-6 pt-5 border-t border-zinc-100 dark:border-borderDark">
+          <div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">Entradas</p>
+            <p id="kpiIncome" class="sensitive text-lg font-medium text-emerald-500 mt-0.5">R$ 0,00</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">Saídas</p>
+            <p id="kpiExpense" class="sensitive text-lg font-medium text-rose-500 mt-0.5">R$ 0,00</p>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">Total investido</p>
+            <p id="kpiInvested" class="sensitive text-lg font-medium text-amber-400 mt-0.5">R$ 0,00</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meta mensal com Shimmer -->
+      <div class="spring-card rounded-3xl p-5 bg-white dark:bg-cardDark border border-zinc-200/70 dark:border-borderDark">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm font-medium">Meta de economia mensal</span>
+          <span id="goalText" class="sensitive text-xs text-zinc-500 dark:text-zinc-400">R$ 0 / R$ 2.000</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+          <div id="goalBar" class="shimmer-bar h-full rounded-full bg-emerald-500 transition-all duration-700" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Resumo rápido de últimos lançamentos -->
+      <div class="rounded-3xl p-5 bg-white dark:bg-cardDark border border-zinc-200/70 dark:border-borderDark">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-semibold">Últimos movimentos</h2>
+          <button onclick="switchTab('transactions')" class="text-xs text-emerald-500 hover:underline">Ver todos</button>
+        </div>
+        <div id="recentList" class="space-y-3 text-sm text-zinc-500 dark:text-zinc-400">
+          Nenhum lançamento ainda.
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: LANÇAMENTOS -->
+    <section id="tab-transactions" class="hidden space-y-5">
+      <form id="txForm" class="rounded-3xl p-5 bg-white dark:bg-cardDark border border-zinc-200/70 dark:border-borderDark space-y-4">
+        <h2 class="text-sm font-semibold">Novo lançamento</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="txDesc" type="text" required placeholder="Ex.: Mercado, Salário, Uber" class="px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-bgDark border border-zinc-200 dark:border-borderDark text-sm outline-none focus:border-emerald-500" />
+          <input id="txAmount" type="number" step="0.01" required placeholder="Valor (R$)" class="px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-bgDark border border-zinc-200 dark:border-borderDark text-sm outline-none focus:border-emerald-500" />
+          <select id="txType" class="px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-bgDark border border-zinc-200 dark:border-borderDark text-sm outline-none focus:border-emerald-500">
+            <option value="expense">Saída (Gasto)</option>
+            <option value="income">Entrada (Receita)</option>
+          </select>
+          <select id="txCategory" class="px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-bgDark border border-zinc-200 dark:border-borderDark text-sm outline-none focus:border-emerald-500">
+            <option value="Geral">Geral</option>
+            <option value="Alimentação">Alimentação</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Moradia">Moradia</option>
+            <option value="Lazer">Lazer</option>
+            <option value="Salário">Salário</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm transition">
+          Adicionar lançamento
+        </button>
+      </form>
+
+      <div class="rounded-3xl p-5 bg-white dark:bg-cardDark border border-zinc-200/70 dark:border-borderDark">
+        <h2 class="text-sm font-semibold mb-4">Histórico</h2>
+        <div id="txList" class="space-y-3 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: INVESTIMENTOS -->
+    <section id="tab-investments" class="hidden space-y-5">
+      <form id="invForm" class="rounded-3xl p-5 bg-white dark:bg-cardDark border border-zinc-200/70 dark:border-borderDark space-y-4">
+        <h2 class="text-sm font-semibold">Novo aporte</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="invName" type="text" required placeholder="Ex.: Tesouro Selic, CDB" class="px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-bgDark border border-zinc-200 dark:border-borderDark text-sm outline-none focus:border-amber-400" />
+          <input id="invAmount" type="number" step="0.01" required placeholder="Valor (R$)" class="px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-bgDark border border-zinc-200 dark:border-borderDark text-sm outline-none focus:border-amber-400" />
+          <select id="invClass" class="px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-bgDark border border-zinc-200 dark:border-borderDark text-sm outline-none focus:border-amber-400">
+            <option value="Renda Fixa">Renda Fixa</option>
+            <option value="Ações">Ações</option>
+            <option value="FIIs">FIIs</option>
+            <option value="Cripto">Cripto</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-semibold text-sm transition">
+          Registrar aporte
+        </button>
+      </form>
+
+      <div class="rounded-3xl p-5 bg-white dark:bg-cardDark border border-zinc-200/70 dark:border-borderDark">
+        <h2 class="text-sm font-semibold mb-4">Meus ativos</h2>
+        <div id="invList" class="space-y-3 text-sm"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Botão flutuante da Moni (Mônica) -->
+  <button id="moniFab" aria-label="Conversar com a Moni" class="moni-btn moni-float fixed bottom-6 right-6 z-40 w-16 h-16 rounded-full bg-cardDark border border-emerald-500/40 shadow-2xl shadow-emerald-950/50 flex items-center justify-center">
+    <svg class="moni-svg w-11 h-11" viewBox="0 0 64 64" fill="none">
+      <!-- Moeda/Corpo Moni -->
+      <circle cx="32" cy="32" r="24" fill="#18221E" stroke="#34D399" stroke-width="3.5"/>
+      <circle cx="32" cy="32" r="18" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"/>
+      <!-- Olhos piscando -->
+      <ellipse class="moni-eye" cx="24" cy="28" rx="3" ry="3.8" fill="#34D399"/>
+      <ellipse class="moni-eye" cx="40" cy="28" rx="3" ry="3.8" fill="#34D399"/>
+      <!-- Sorriso minimalista -->
+      <path d="M25 38C27.5 41.5 36.5 41.5 39 38" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+      <!-- Detalhe superior (folhinha/faísca) -->
+      <path d="M32 4C35 8 38 10 38 13C35 13 32 11 32 8C32 11 29 13 26 13C26 10 29 8 32 4Z" fill="#34D399"/>
+    </svg>
+  </button>
+
+  <!-- Drawer da Moni -->
+  <div id="moniDrawer" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-white dark:bg-cardDark border border-zinc-200 dark:border-borderDark p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold">M</div>
+          <div>
+            <p class="text-sm font-semibold">Moni</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">Sua assistente financeira</p>
+          </div>
+        </div>
+        <button id="closeMoni" class="p-2 rounded-xl hover:bg-zinc-200/70 dark:hover:bg-white/5 text-zinc-400">✕</button>
+      </div>
+
+      <div id="moniAdvice" class="rounded-2xl p-4 bg-zinc-100 dark:bg-bgDark border border-zinc-200 dark:border-borderDark text-sm leading-relaxed space-y-2">
+        Adicione alguns lançamentos e eu te digo na hora como está o seu mês!
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="analyzeWithMoni('resumo')" class="flex-1 py-2 rounded-xl bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25 text-xs font-medium transition">Resumo do mês</button>
+        <button onclick="analyzeWithMoni('dica')" class="flex-1 py-2 rounded-xl bg-amber-400/15 text-amber-400 hover:bg-amber-400/25 text-xs font-medium transition">Dica rápida</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fmt = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    const state = {
+      transactions: JSON.parse(localStorage.getItem('moni_tx') || '[]'),
+      investments: JSON.parse(localStorage.getItem('moni_inv') || '[]'),
+      goal: 2000
+    };
+
+    function save() {
+      localStorage.setItem('moni_tx', JSON.stringify(state.transactions));
+      localStorage.setItem('moni_inv', JSON.stringify(state.investments));
+    }
+
+    function render() {
+      const income = state.transactions.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
+      const expense = state.transactions.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
+      const invested = state.investments.reduce((a, b) => a + b.amount, 0);
+      const balance = income - expense;
+
+      document.getElementById('kpiBalance').textContent = fmt(balance);
+      document.getElementById('kpiIncome').textContent = fmt(income);
+      document.getElementById('kpiExpense').textContent = fmt(expense);
+      document.getElementById('kpiInvested').textContent = fmt(invested);
+
+      const pct = Math.max(0, Math.min(100, (Math.max(0, balance) / state.goal) * 100));
+      document.getElementById('goalBar').style.width = `${pct}%`;
+      document.getElementById('goalText').textContent = `${fmt(Math.max(0, balance))} / ${fmt(state.goal)}`;
+
+      // Últimos movimentos
+      const recentEl = document.getElementById('recentList');
+      if (state.transactions.length === 0) {
+        recentEl.innerHTML = '<p class="text-zinc-500">Nenhum lançamento ainda.</p>';
+      } else {
+        recentEl.innerHTML = state.transactions.slice(0, 4).map(t => `
+          <div class="flex items-center justify-between py-2 border-b border-zinc-100 dark:border-borderDark/60 last:border-0">
+            <div>
+              <p class="font-medium text-zinc-900 dark:text-zinc-100">${t.desc}</p>
+              <p class="text-xs text-zinc-500">${t.category}</p>
+            </div>
+            <span class="sensitive font-medium ${t.type === 'income' ? 'text-emerald-500' : 'text-rose-500'}">
+              ${t.type === 'income' ? '+' : '-'} ${fmt(t.amount)}
+            </span>
+          </div>
+        `).join('');
+      }
+
+      // Histórico completo
+      const txListEl = document.getElementById('txList');
+      if (state.transactions.length === 0) {
+        txListEl.innerHTML = '<p class="text-zinc-500">Nenhum lançamento registrado.</p>';
+      } else {
+        txListEl.innerHTML = state.transactions.map((t, i) => `
+          <div class="flex items-center justify-between py-2.5 border-b border-zinc-100 dark:border-borderDark/60 last:border-0">
+            <div>
+              <p class="font-medium">${t.desc}</p>
+              <p class="text-xs text-zinc-500">${t.category} • ${t.date}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="sensitive font-medium ${t.type === 'income' ? 'text-emerald-500' : 'text-rose-500'}">
+                ${t.type === 'income' ? '+' : '-'} ${fmt(t.amount)}
+              </span>
+              <button onclick="removeTx(${i})" class="text-xs text-zinc-400 hover:text-rose-500">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Investimentos
+      const invListEl = document.getElementById('invList');
+      if (state.investments.length === 0) {
+        invListEl.innerHTML = '<p class="text-zinc-500">Nenhum aporte registrado ainda.</p>';
+      } else {
+        invListEl.innerHTML = state.investments.map((inv, i) => `
+          <div class="flex items-center justify-between py-2.5 border-b border-zinc-100 dark:border-borderDark/60 last:border-0">
+            <div>
+              <p class="font-medium">${inv.name}</p>
+              <p class="text-xs text-zinc-500">${inv.cls}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="sensitive font-medium text-amber-400">${fmt(inv.amount)}</span>
+              <button onclick="removeInv(${i})" class="text-xs text-zinc-400 hover:text-rose-500">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function removeTx(i) {
+      state.transactions.splice(i, 1);
+      save(); render();
+    }
+    function removeInv(i) {
+      state.investments.splice(i, 1);
+      save(); render();
+    }
+
+    document.getElementById('txForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.transactions.unshift({
+        desc: document.getElementById('txDesc').value.trim(),
+        amount: parseFloat(document.getElementById('txAmount').value),
+        type: document.getElementById('txType').value,
+        category: document.getElementById('txCategory').value,
+        date: new Date().toLocaleDateString('pt-BR')
+      });
+      e.target.reset();
+      save(); render();
+    });
+
+    document.getElementById('invForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.investments.unshift({
+        name: document.getElementById('invName').value.trim(),
+        amount: parseFloat(document.getElementById('invAmount').value),
+        cls: document.getElementById('invClass').value
+      });
+      e.target.reset();
+      save(); render();
+    });
+
+    // Tabs
+    function switchTab(name) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`tab-${name}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === name;
+        b.className = `tab-btn flex-1 sm:flex-none px-4 py-1.5 rounded-xl text-sm font-medium transition ${
+          active
+            ? 'bg-white dark:bg-zinc-800 shadow-sm text-zinc-900 dark:text-white'
+            : 'text-zinc-500 dark:text-zinc-400'
+        }`;
+      });
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // Privacidade & Tema
+    document.getElementById('togglePrivacy').addEventListener('click', () => {
+      document.body.classList.toggle('privacy-blur');
+    });
+    document.getElementById('toggleTheme').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Moni Drawer
+    const drawer = document.getElementById('moniDrawer');
+    document.getElementById('moniFab').addEventListener('click', () => {
+      drawer.classList.remove('hidden');
+      analyzeWithMoni('resumo');
+    });
+    document.getElementById('closeMoni').addEventListener('click', () => drawer.classList.add('hidden'));
+    drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.classList.add('hidden'); });
+
+    function analyzeWithMoni(mode) {
+      const box = document.getElementById('moniAdvice');
+      const income = state.transactions.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
+      const expense = state.transactions.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
+      const balance = income - expense;
+
+      if (state.transactions.length === 0) {
+        box.innerHTML = 'Oi! Sou a <strong>Moni</strong>. Adicione suas primeiras entradas e saídas na aba <em>Lançamentos</em> que eu faço a leitura do seu mês.';
+        return;
+      }
+
+      if (mode === 'resumo') {
+        const status = balance >= 0
+          ? `Você está no positivo em <strong>${fmt(balance)}</strong>.`
+          : `Atenção: suas saídas superaram as entradas em <strong>${fmt(Math.abs(balance))}</strong>.`;
+        box.innerHTML = `<p>📊 <strong>Resumo atual:</strong> ${status}</p><p class="text-zinc-500 dark:text-zinc-400">Entradas: ${fmt(income)} • Saídas: ${fmt(expense)}.</p>`;
+      } else {
+        const byCat = {};
+        state.transactions.filter(t => t.type === 'expense').forEach(t => {
+          byCat[t.category] = (byCat[t.category] || 0) + t.amount;
+        });
+        const top = Object.entries(byCat).sort((a, b) => b[1] - a[1])[0];
+        box.innerHTML = top
+          ? `💡 <strong>Dica da Moni:</strong> Seu maior gasto até agora é em <strong>${top[0]}</strong> (${fmt(top[1])}). Vale ficar de olho nessa categoria nos próximos dias!`
+          : '💡 Registre alguma saída para eu identificar onde você está gastando mais.';
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
